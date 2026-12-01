@@ -38,20 +38,20 @@
 </head>
 <body>
     <h1>Chess AI Privacy Policy</h1>
-    <p class="updated">Effective: October 6, 2026 (previous policy: September 28, 2026) · <a href="privacy-policy.html">한국어</a></p>
+    <p class="updated">Effective: December [release date], 2026 (previous policy: October 6, 2026) · <a href="privacy-policy.html">한국어</a></p>
 
     <p>Chess AI (the "app") is provided by Plabit (the "developer"). This policy explains how information is handled when you use the app.</p>
 
     <h2>1. Summary</h2>
     <ul>
-        <li>The developer <strong>does not collect or store</strong> your personal information. There are no accounts and no developer servers.</li>
-        <li>All app data — games, grade, settings — is stored <strong>only on your device</strong>. The chess engine (AI) runs on your device.</li>
+        <li>App data — AI games, puzzles, reviews, settings — is stored <strong>only on your device</strong>. The chess engine (AI) runs on your device.</li>
+        <li>Only if you use <strong>online play</strong>, the minimum needed to play other people (an anonymous ID, your name, grade, rating, online record, a summary of your last 5 online games and the moves of games in progress) is stored on Google Firebase servers (section 4). No email address or phone number is collected.</li>
         <li>The app shows <strong>ads from Google AdMob</strong>. An ad appears only when you choose "watch an ad", and Google then processes some device information needed to serve it (section 3).</li>
         <li>The app <strong>does not request personalized ads</strong> and does not use the advertising ID permission.</li>
     </ul>
 
     <h2>2. Data stored only on your device</h2>
-    <p>The following data is kept in the app's local storage on your device. The developer cannot access it.</p>
+    <p>The following data is kept in the app's local storage on your device. The developer cannot access it. The moves of finished online games are also stored only on your device.</p>
     <ul>
         <li>Profile (the name you enter, your chosen piece, grade and rating, exam stamps, achievement cards)</li>
         <li>Game records (moves, time used, number of takebacks and hints, results, analysis)</li>
@@ -59,7 +59,7 @@
         <li>Daily usage (games played, hints used and ads watched that day) — used only to work out the free daily allowance</li>
         <li>App settings (language, theme, board colours, sound, etc.)</li>
     </ul>
-    <p>The profile name is only shown on screen and never leaves your device. Uninstalling the app removes all of this data. You can also erase it with "Reset game data" in Settings.</p>
+    <p>The profile name is shown on screen and, when you use online play, to your opponent (section 4). Uninstalling the app removes all of this data. You can also erase it with "Reset game data" in Settings.</p>
     <p>If Android backup (Google account backup) is turned on for your device, the Android system may include this data in your own Google account backup. That backup is governed by Google's policies and the developer cannot access it.</p>
 
     <h2>3. Advertising (Google AdMob)</h2>
@@ -106,20 +106,32 @@
         <li><a href="https://policies.google.com/privacy">Google Privacy Policy</a></li>
     </ul>
 
-    <h2>4. Network use</h2>
-    <p>The app connects to the internet <strong>only to load and show ads</strong>. Games, analysis, puzzles, lessons and records work offline, and your games and profile are never sent anywhere.</p>
+    <h2>4. Online play (Google Firebase)</h2>
+    <p>When you first open online play (random opponent, invite a friend, correspondence), the app creates an <strong>anonymous account</strong> with Google Firebase Authentication and stores the following in Cloud Firestore (Seoul region). If you never use online play, nothing is stored.</p>
+    <ul>
+        <li>An anonymous ID (a random value created by Firebase — not linked to a name or email)</li>
+        <li>Your card: profile name, grade, rating and online record (games, wins, draws, losses) — shown to players you are matched with and to your opponent</li>
+        <li>A summary of your last 5 online games (opponent name and rating, colour, result, how it ended, date) — older ones are deleted</li>
+        <li>While you look for a random opponent: your time setting and last-seen time — deleted when you stop searching</li>
+        <li>Games in progress (both players' cards, moves, clocks, draw offers, result, invite code) — deleted once both devices have received the result</li>
+    </ul>
+    <p>There is no chat or messaging. The "your move" notification for correspondence games is shown by your device after it checks the server every 15 minutes; no notification server or push token is used. Firebase may process your IP address and device information (such as the SDK version) to provide the service.</p>
+    <p><strong>Settings › Data › Delete online data</strong> erases your card, recent games and search data on the server and deletes the anonymous account. Games saved on your device stay.</p>
+    <p>All other features (AI games, analysis, puzzles, lessons, records) work offline and send nothing. The app connects to the internet only to load ads and for online play.</p>
 
     <h2>5. Third parties</h2>
-    <p>The developer does not sell or share your data. The only external service in the app is Google AdMob (Google LLC) as described in section 3; the app contains no analytics tools and no other ad networks. Google may process information in the United States and other countries outside your own.</p>
+    <p>The developer does not sell or share your data. The external services in the app are Google AdMob (section 3) and Google Firebase — Authentication and Cloud Firestore (section 4) — both provided by Google LLC as processors. The app contains no analytics tools and no other ad networks. Online play data is stored in the Seoul region, but Google may process information in the United States and other countries outside your own to operate its services.</p>
+    <p>In online play, your card (name, grade, rating, record) is shown to the player you are matched with or who joins with your invite code.</p>
 
     <h2>6. Children</h2>
-    <p>The app is not directed to children under 13 (under 14 in the Republic of Korea) and the developer does not knowingly collect personal information from children. The developer does not ask for or store your age. Regardless of age, every ad request is sent with personalized advertising turned off (section 3).</p>
+    <p>The app is not directed to children under 13 (under 14 in the Republic of Korea) and the developer does not knowingly collect personal information from children. The developer does not ask for or store your age. Regardless of age, every ad request is sent with personalized advertising turned off (section 3). Online play has no chat; opponents see only the name you chose and your grade and rating.</p>
     <p>Parents or guardians with questions about a child's information can contact the address in section 9.</p>
 
     <h2>7. Your rights</h2>
     <ul>
         <li>You can erase the data on your device yourself with "Reset game data" or by uninstalling the app.</li>
-        <li>Because the developer holds no information that identifies you, there is no data held by the developer to access, correct or delete.</li>
+        <li>You can erase your online play data yourself with Settings › Data › Delete online data. If you uninstalled the app before doing so, contact the address in section 9 (the anonymous ID is not known to you, so tell us your name and roughly when you played and we will find and delete it).</li>
+        <li>Apart from that, the developer holds no information that identifies you.</li>
         <li>For information processed by Google, follow the procedures in the Google Privacy Policy. You can change ad-related settings on your device under Settings › Google › Ads.</li>
         <li>Depending on where you live (for example under the GDPR), you have the right to lodge a complaint with your data protection authority.</li>
     </ul>
@@ -127,6 +139,7 @@
     <h2>8. Changes to this policy</h2>
     <p>If this policy changes (for example, if paid features or other external services are added), the change will be announced through an app update or on this page.</p>
     <ul>
+        <li>December [release date], 2026: sections 1, 2 and 4–7 revised for the addition of online play (Google Firebase).</li>
         <li>October 6, 2026: sections 3–7 revised for the addition of ads (Google AdMob).</li>
         <li>September 28, 2026: first version (no ads, no network use).</li>
     </ul>
