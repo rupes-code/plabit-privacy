@@ -45,13 +45,13 @@
     <h2>1. Summary</h2>
     <ul>
         <li>App data — AI games, puzzles, reviews, settings — is stored <strong>only on your device</strong>. The chess engine (AI) runs on your device.</li>
-        <li>Only if you use <strong>online play</strong>, the minimum needed to play other people (an anonymous ID, your name, grade, rating, online record, a summary of your last 5 online games and the moves of games in progress) is stored on Google Firebase servers (section 4). No email address or phone number is collected.</li>
+        <li>Only if you use <strong>online play</strong>, the minimum needed to play other people (an anonymous ID, your name, grade, rating, online record, a summary of your last 5 online games, the moves of games in progress and your online games from the last 7 days) is stored on Google Firebase servers (section 4). No email address or phone number is collected.</li>
         <li>The app shows <strong>ads from Google AdMob</strong>. An ad appears only when you choose "watch an ad", and Google then processes some device information needed to serve it (section 3).</li>
         <li>The app <strong>does not request personalized ads</strong> and does not use the advertising ID permission.</li>
     </ul>
 
     <h2>2. Data stored only on your device</h2>
-    <p>The following data is kept in the app's local storage on your device. The developer cannot access it. The moves of finished online games are also stored only on your device.</p>
+    <p>The following data is kept in the app's local storage on your device. The developer cannot access it. Finished online games are also saved on your device, and kept on the server for 7 days as your "online games from the last 7 days" (section 4).</p>
     <ul>
         <li>Profile (the name you enter, your chosen piece, grade and rating, exam stamps, achievement cards)</li>
         <li>Game records (moves, time used, number of takebacks and hints, results, analysis)</li>
@@ -107,20 +107,22 @@
     </ul>
 
     <h2>4. Online play (Google Firebase)</h2>
-    <p>When you first open online play (random opponent, invite a friend, correspondence), the app creates an <strong>anonymous account</strong> with Google Firebase Authentication and stores the following in Cloud Firestore (Seoul region). If you never use online play, nothing is stored.</p>
+    <p>When you first open online play (random opponent, invite a friend, correspondence), the app creates an <strong>anonymous account</strong> with Google Firebase Authentication and stores the following in Firebase Realtime Database (Singapore region) and Cloud Firestore (Seoul region). If you never use online play, nothing is stored.</p>
     <ul>
         <li>An anonymous ID (a random value created by Firebase — not linked to a name or email)</li>
         <li>Your card: profile name, grade, rating and online record (games, wins, draws, losses) — shown to players you are matched with and to your opponent</li>
         <li>A summary of your last 5 online games (opponent name and rating, colour, result, how it ended, date) — older ones are deleted</li>
-        <li>While you look for a random opponent: your time setting and last-seen time — deleted when you stop searching</li>
+        <li>While you look for a random opponent: your time setting and when you started — deleted when you stop searching or disconnect</li>
         <li>Games in progress (both players' cards, moves, clocks, draw offers, result, invite code) — deleted once both devices have received the result</li>
+        <li>Your online games from the last 7 days (the game score in PGN, opponent name and rating, result, end time) — visible only to you and downloadable in the app; deleted after 7 days</li>
     </ul>
+    <p>To improve the service (usage and error checks), the developer may look at statistics from these records with names removed and anonymous IDs replaced by values that cannot be traced back; this data is not kept after review.</p>
     <p>There is no chat or messaging. The "your move" notification for correspondence games is shown by your device after it checks the server every 15 minutes; no notification server or push token is used. Firebase may process your IP address and device information (such as the SDK version) to provide the service.</p>
-    <p><strong>Settings › Data › Delete online data</strong> erases your card, recent games and search data on the server and deletes the anonymous account. Games saved on your device stay.</p>
+    <p><strong>Settings › Data › Delete online data</strong> erases your card, recent games, last-7-days games and search data on the server and deletes the anonymous account. Games saved on your device stay.</p>
     <p>All other features (AI games, analysis, puzzles, lessons, records) work offline and send nothing. The app connects to the internet only to load ads and for online play.</p>
 
     <h2>5. Third parties</h2>
-    <p>The developer does not sell or share your data. The external services in the app are Google AdMob (section 3) and Google Firebase — Authentication and Cloud Firestore (section 4) — both provided by Google LLC as processors. The app contains no analytics tools and no other ad networks. Online play data is stored in the Seoul region, but Google may process information in the United States and other countries outside your own to operate its services.</p>
+    <p>The developer does not sell or share your data. The external services in the app are Google AdMob (section 3) and Google Firebase — Authentication, Realtime Database and Cloud Firestore (section 4) — both provided by Google LLC as processors. The app contains no separate analytics SDK and no other ad networks. Online play data is stored in the Singapore and Seoul regions, but Google may process information in the United States and other countries outside your own to operate its services.</p>
     <p>In online play, your card (name, grade, rating, record) is shown to the player you are matched with or who joins with your invite code.</p>
 
     <h2>6. Children</h2>
